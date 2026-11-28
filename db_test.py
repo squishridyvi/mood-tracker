@@ -24,3 +24,6 @@ INSERT INTO entries (date, mood, notes) VALUES
 """)
 
 result.commit()
+
+rows = result.execute("SELECT * FROM entries")
+print(rows.fetchall())
