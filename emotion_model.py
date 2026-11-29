@@ -44,4 +44,18 @@ app.add_middleware(
 
 @app.post("/analyze-emotion")
 def analyze_emotion(entry: Entry):
-    return emotion_analyzer(entry.text)[0]
+    scores = emotion_analyzer(entry.text)[0]
+    top_mood = max(scores, key=lambda x: x['score'])["label"]
+    ## opening a connection
+    result = create_connection("mood.db")
+
+    result.execute("""
+    INSERT INTO entries (date, mood, notes) VALUES
+        (?, ?, ?)
+    """, (str(date.today()), top_mood, entry.text))
+
+    result.commit()
+
+    result.close()
+
+    return scores
