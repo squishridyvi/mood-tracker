@@ -59,3 +59,10 @@ def analyze_emotion(entry: Entry):
     result.close()
 
     return scores
+
+@app.get("/entries")
+def get_entries():
+    result = create_connection("mood.db")
+    rows = result.execute("SELECT * FROM entries").fetchall()
+    result.close()
+    return rows
